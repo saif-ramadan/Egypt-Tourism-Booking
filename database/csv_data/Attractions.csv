@@ -1,0 +1,32 @@
+﻿attraction_id,gov_id,name_ar,name_en,category,description,opening_hours,location
+1,1,أهرامات الجيزة وأبو الهول,The Pyramids of Giza and the Sphinx,Historical,"The iconic Great Pyramids of Khufu, Khafre, and Menkaure alongside the Great Sphinx.",08:00 - 17:00,"Giza Plateau, Greater Cairo"
+2,1,المتحف المصري الكبير,Grand Egyptian Museum (GEM),Historical,The world's largest archaeological museum dedicated to ancient Egyptian civilization.,09:00 - 18:00,"Al Remaya Square, Giza"
+3,1,المتحف القومي للحضارة المصرية,National Museum of Civilization (NMEC),Historical,Home to the Royal Mummies Hall and artifacts spanning all eras of Egyptian history.,09:00 - 17:00,"Fustat, Old Cairo"
+4,1,خان الخليلي,Khan Al-Khalili,Historical,A famous historic bazaar and souq in the center of Islamic Cairo.,10:00 - 23:00,"El-Gamaleya, Historic Cairo"
+5,1,دار الأوبرا المصرية,Egyptian Opera House,Historical,"Egypt's main performing arts venue hosting classical concerts, ballet, and cultural festivals.",10:00 - 22:00,"Gezira Island, Zamalek, Cairo"
+6,2,مكتبة الإسكندرية,Library of Alexandria,Historical,A modern architectural landmark commemorating the ancient Great Library of Alexandria.,10:00 - 19:00,"El-Shatby, Alexandria"
+7,2,قلعة قايتباي,Qaitbay Citadel,Historical,A 15th-century defensive fortress built on the exact site of the ancient Lighthouse of Alexandria.,09:00 - 17:00,"Bahary, Alexandria"
+8,2,مقابر كوم الشقافة,Catacombs of Kom El Shoqafa,Historical,"A fascinating underground archaeological site blending Egyptian, Greek, and Roman art.",09:00 - 16:00,"Karmouz, Alexandria"
+9,2,عمود السواري,Pompey's Pillar,Historical,A towering Roman triumphal column dating back to the era of Emperor Diocletian.,09:00 - 17:00,"Karmouz, Alexandria"
+10,2,المسرح الروماني,Roman Theatre,Historical,A well-preserved ancient Roman amphitheater discovered in the heart of Alexandria.,09:00 - 17:00,"Kom El-Dikka, Alexandria"
+11,2,متحف الإسكندرية القومي,Alexandria National Museum,Historical,Housed in a restored Italian-style palace displaying artifacts from Pharaonic to modern times.,09:00 - 17:00,"Tariq Al-Horreya, Alexandria"
+12,3,وادي الملوك,Valley of the Kings,Historical,"The royal burial ground of New Kingdom pharaohs, including the tomb of Tutankhamun.",06:00 - 17:00,"West Bank, Luxor"
+13,3,وادي الملكات,Valley of the Queens,Historical,Ancient necropolis housing the exquisitely decorated tomb of Queen Nefertari.,06:00 - 17:00,"West Bank, Luxor"
+14,3,مقابر النبلاء,Tombs of the Nobles,Historical,Colorful tombs offering rare glimpses into everyday life in ancient Egypt.,06:00 - 17:00,"West Bank, Luxor"
+15,4,معابد أبو سمبل,Abu Simbel Temples,Historical,Two massive rock-cut temples built by Pharaoh Ramses II on the banks of Lake Nasser.,06:00 - 17:00,"Abu Simbel, Aswan"
+16,4,السد العالي بأسوان,The Aswan High Dam,Historical,A monumental 20th-century engineering marvel controlling the flow of the Nile River.,08:00 - 17:00,South of Aswan
+17,4,متحف النوبة,Nubian Museum,Historical,"An award-winning museum celebrating the history, art, and culture of Nubia.",09:00 - 17:00,"Abtal El-Tahrir St, Aswan"
+18,4,الحديقة النباتية بأسوان,Aswan Botanical Garden,Natural,A lush island paradise on Kitchener's Island home to rare tropical plants and birds.,08:00 - 17:00,"Kitchener's Island, Nile, Aswan"
+19,5,جزيرة الجفتون,Giftun Island,Beach,A stunning Red Sea island reserve known for turquoise waters and white sandy beaches.,08:00 - 17:00,"Red Sea Coast, Hurghada"
+20,5,بيت الدلافين,Dolphin House,Beach,A famous horseshoe-shaped reef offering snorkeling alongside wild dolphins.,08:00 - 16:00,"Sha'ab El Erg, Hurghada"
+21,5,شرم النجا,Sharm El Naga,Beach,A peaceful protected bay with vibrant coral reefs accessible right from the shore.,08:00 - 17:00,45 km south of Hurghada
+22,6,سوهو سكوير,Soho Square,Beach,"A lively entertainment hub with dancing fountains, restaurants, and family attractions.",17:00 - 02:00,"White Knight Bay, Sharm El-Sheikh"
+23,6,هوليود شرم الشيخ,Hollywood Sharm El-Sheikh,Beach,"An entertainment park featuring illuminated sculptures, shops, and live shows.",18:00 - 01:00,"Peace Road, Sharm El-Sheikh"
+24,6,جنينة سيتي مول,Genena City Mall,Beach,A popular open-air shopping and dining promenade with panoramic views.,10:00 - 01:00,"Naama Bay, Sharm El-Sheikh"
+25,7,دير سانت كاترين وجبل سيناء,St. Catherine's Monastery & Mount Sinai,Historical,One of the oldest working Christian monasteries located at the foot of Mount Sinai.,09:00 - 12:00,"St. Catherine, South Sinai"
+26,7,محمية رأس محمد,Ras Mohammed National Park,Natural,"A world-renowned marine park with dramatic reefs, mangroves, and diverse sea life.",08:00 - 17:00,Southern tip of Sinai
+27,7,دهب والبلو هول,Dahab & The Blue Hole,Beach,A laid-back coastal town famous for windsurfing and the legendary Blue Hole dive site.,07:00 - 18:00,"Dahab, South Sinai"
+28,8,وادي الحيتان,Wadi El Hitan (Valley of the Whales),Safari,A UNESCO World Heritage desert site containing hundreds of ancient whale fossils.,08:00 - 17:00,"Western Desert, Al-Faiyum"
+29,8,بحيرة قارون,Lake Qarun,Natural,"One of the oldest natural lakes in the world, ideal for birdwatching and sunset views.",07:00 - 19:00,North of Al-Faiyum
+30,8,سواقي الفيوم,Waterwheels of Fayoum (Al-Sawaqi),Historical,"Iconic wooden waterwheels powered solely by flowing water, a symbol of Fayoum.",Open 24 hours,Al-Faiyum City Center
+31,9,مدخل قناة السويس,Suez Canal Entrance,Historical,A scenic waterfront promenade overlooking ships entering the legendary Suez Canal.,Open 24 hours,"Corniche, Port Said"
