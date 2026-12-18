@@ -43,3 +43,28 @@ tourist_attractions/
 ├── main.js          # Scroll effects, independent gallery sliders, and form logic
 ├── .gitignore       # Ignored files and future backend/environment artifacts
 └── README.md        # Project overview and documentation
+
+## Setup & Running the Backend
+
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+
+2.Set up the database (SSMS):
+
+Run database/01_schema.sql to create EgyptTourismDB and its tables.
+
+Import the seed CSV data:
+   
+
+Bash
+python database/import_csv.py
+
+Run the FastAPI server:
+
+Bash
+uvicorn database.app:app --reload
+API runs at http://127.0.0.1:8000 (Swagger docs at http://127.0.0.1:8000/docs).
+
+Open the booking page:
+Open tourist.html in your browser, fill out the form, and click BOOK.
