@@ -11,8 +11,6 @@ const form = document.querySelector("form");
 const journeySelect = document.getElementById("journey");
 const timeSelect = document.getElementById("time");
 
-
-
 window.addEventListener("scroll", () => {
     let value = window.scrollY;
     let w = innerWidth;
@@ -31,10 +29,8 @@ window.addEventListener("scroll", () => {
             welcome.style.position = "fixed";
             if (value >= 200) {
                 welcome.style.display = "none";
-
             } else {
                 welcome.style.display = "block";
-
             }
             if (value >= 400) {
                 logo.style.display = "none";
@@ -84,10 +80,8 @@ window.addEventListener("scroll", () => {
             welcome.style.position = "fixed";
             if (value >= 220) {
                 welcome.style.display = "none";
-
             } else {
                 welcome.style.display = "block";
-
             }
             if (value >= 430) {
                 logo.style.display = "none";
@@ -136,10 +130,8 @@ window.addEventListener("scroll", () => {
             welcome.style.position = "fixed";
             if (value >= 430) {
                 welcome.style.display = "none";
-
             } else {
                 welcome.style.display = "block";
-
             }
             if (value >= 620) {
                 logo.style.display = "none";
@@ -172,37 +164,26 @@ window.addEventListener("scroll", () => {
         } else {
             document.getElementById("home").classList.add("active");
         }
-
-
     }
 });
-
 
 // ====== SCROLL ANIMATION FOR DESTINATIONS & ATTRACTIONS ======
 
 const reveals = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver((entries) => {
-    /*بتعمل شيء علشان تراقب حالة الدخول والخروج من الشاشة*/
-
     entries.forEach(entry => {
-
         if (entry.isIntersecting) {
-            // لما يدخل الشاشة
             entry.target.classList.remove("back");
             entry.target.classList.add("active");
         } else {
-            // لما يخرج وهو طالع فوق
             entry.target.classList.remove("active");
             entry.target.classList.add("back");
         }
-
     });
 }, { threshold: 0.3 });
 
 reveals.forEach(el => observer.observe(el));
-
-
 
 /*----------------slider---------------- */
 function createSlider(images, imageId, nextClass, prevClass) {
@@ -252,7 +233,7 @@ createSlider(
     ".prev4"
 );
 
-// --------- السلايدر الرابع ----------
+// --------- السلايدر الخامس ----------
 createSlider(
     ["images/Greater Cairo/The Pyramids of Giza and the Sphinx/p1.jpg", "images/Greater Cairo/The Pyramids of Giza and the Sphinx/p3.jpg", "images/Greater Cairo/The Pyramids of Giza and the Sphinx/p2.webp"],
     "slider-image5",
@@ -337,8 +318,6 @@ createSlider(
     ".next18",
     ".prev18"
 );
-
-
 createSlider(
     ["images/Sharm Elsheikh/Hollywood/c5.webp", "images/Sharm Elsheikh/Hollywood/c6.jpg", "images/Sharm Elsheikh/Hollywood/Hollywood Sharm El Sheikh.png"],
     "slider-image22",
@@ -357,9 +336,6 @@ createSlider(
     ".next30 ",
     ".prev30 "
 );
-
-
-
 createSlider(
     ["images/Hurghada/Dolphin House/Dolphin House1.png", "images/Hurghada/Dolphin House/Dolphin House2.png", "images/Hurghada/Dolphin House/Dolphin House3.png"],
     "slider-image31 ",
@@ -421,25 +397,27 @@ createSlider(
     ".prev40 "
 );
 
+// -----------------booking section-------------------------------
 
 // -----------------booking section-------------------------------
 
+// القيم هنا (1..9) مطابقة تماماً للـ value في <select id="journey"> في tourist.html
 const journeyTimes = {
-    "Greater Cairo": ["Sunday 10:00 AM", "Tuesday 12:00 PM", "Thursday 5:00 PM"],
-    "Alexandria": ["Saturday 10:00 AM", "Monday 2:00 PM", "Wednesday 6:00 PM"],
-    "Luxor": ["Saturday 6:00 AM", "Tuesday 3:00 PM"],
-    "Aswan": ["Sunday 6:00 AM", "Wednesday 3:00 PM"],
-    "Sharm-El-Sheikh": ["Sunday 1:00 PM", "*Wednesday 8:00 AM"],
-    "Hurghada": ["Sunday 5:00 PM", "Tuesday 10:00 AM", "Thursday 8:00 AM"],
-    "Faiyum": ["Saturday 1:00 PM", "Tuesday 8:00 AM"],
-    "Port-Said": ["Monday 9:00 AM", "Thurday 10:00 AM"],
-    "South-sini": ["Monday 12:00 PM", "Thusday 2:00 PM"]
+    "1": ["Sunday 10:00 AM", "Tuesday 12:00 PM", "Thursday 5:00 PM"],   // Greater Cairo
+    "2": ["Saturday 10:00 AM", "Monday 2:00 PM", "Wednesday 6:00 PM"],  // Alexandria
+    "3": ["Saturday 6:00 AM", "Tuesday 3:00 PM"],                       // Luxor
+    "4": ["Sunday 6:00 AM", "Wednesday 3:00 PM"],                       // Aswan
+    "5": ["Sunday 1:00 PM", "Wednesday 8:00 AM"],                       // Sharm-El-Sheikh
+    "6": ["Sunday 5:00 PM", "Tuesday 10:00 AM", "Thursday 8:00 AM"],    // Hurghada
+    "7": ["Saturday 1:00 PM", "Tuesday 8:00 AM"],                       // Faiyum
+    "8": ["Monday 9:00 AM", "Thursday 10:00 AM"],                       // Port-Said
+    "9": ["Monday 12:00 PM", "Thursday 2:00 PM"]                        // South-Sinai
 };
 
-journeySelect.addEventListener("change", function() {
+journeySelect.addEventListener("change", function () {
     timeSelect.innerHTML = '<option value="">Select a time</option>';
 
-    if (this.value !== "") {
+    if (this.value !== "" && journeyTimes[this.value]) {
         journeyTimes[this.value].forEach(time => {
             const option = document.createElement("option");
             option.textContent = time;
@@ -447,17 +425,64 @@ journeySelect.addEventListener("change", function() {
             timeSelect.appendChild(option);
         });
     }
-    form.addEventListener("submit", function(e) {
+});
+
+// إرسال الحجز لـ FastAPI (pyodbc) وعرض رسالة النجاح
+if (form) {
+    form.addEventListener("submit", async function (e) {
         e.preventDefault(); // يمنع reload الصفحة
 
-        alert("🎉 Congratulations!\nYour trip has been booked successfully.");
+        const nationality = document.getElementById("nationality").value;
+        const idOrPassport = document.getElementById("national_id").value.trim();
+        const isEgyptian = nationality === "Egyptian";
 
-        form.reset(); // يفضي الفورم بعد الحجز
+        const payload = {
+            full_name: document.getElementById("full_name").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            nationality: nationality,
+            national_id: isEgyptian ? idOrPassport : null,
+            passport: isEgyptian ? null : idOrPassport,
+            schedule_id: parseInt(document.getElementById("journey").value) || 1,
+            num_adults: parseInt(document.getElementById("adults").value) || 1,
+            num_children: parseInt(document.getElementById("children").value) || 0
+        };
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/bookings", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert("❌ Booking Failed:\n" + (result.detail || "Something went wrong."));
+                return;
+            }
+
+            // رسالة النجاح
+            alert(
+                "🎉 Congratulations! Your trip has been booked successfully!\n\n" +
+                "Booking Reference: " + result.booking_reference + "\n" +
+                "Total Amount: " + result.total_amount + " " + result.currency + "\n" +
+                "Status: " + result.status
+            );
+
+            form.reset(); // يفضي الفورم بعد الحجز
+            timeSelect.innerHTML = '<option value="">Select a time</option>';
+        } catch (error) {
+            alert("❌ Cannot connect to server.\nMake sure FastAPI (uvicorn app:app --reload) is running.");
+            console.error("Booking error:", error);
+        }
     });
-});
+}
+
 window.onscroll = function() {
-    // التأكد أن المستخدم في أعلى الصفحة تماماً
     if (window.scrollY === 0) {
-        location.reload(); // هذا الأمر يقوم بعمل Refresh
+        location.reload();
     }
 };

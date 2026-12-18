@@ -1,6 +1,7 @@
 import csv
 import os
 import pyodbc
+from pathlib import Path
 
 # 1. إعداد الاتصال بـ SQL Server
 conn = pyodbc.connect(
@@ -12,7 +13,7 @@ conn = pyodbc.connect(
 cursor = conn.cursor()
 
 # 2. المسار الكامل لمجلد ملفات الـ CSV
-CSV_DIR = r"D:\FSM\Study\DB\project\Egypt-Tourism-Booking\database\csv_data"
+CSV_DIR = Path(__file__).resolve().parent / "csv_data"
 
 # 3. ترتيب الاستيراد الصح عشان الـ Foreign Keys متضربش
 TABLES = [
@@ -28,8 +29,8 @@ TABLES = [
 ]
 
 for table in TABLES:
-    file_path = os.path.join(CSV_DIR, f"{table}.csv")
-    if not os.path.exists(file_path):
+    file_path = CSV_DIR / f"{table}.csv"
+    if not file_path.exists():
         print(f"[SKIP] File not found: {file_path}")
         continue
 
